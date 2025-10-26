@@ -1,0 +1,8 @@
+calcs/
+.venv*
+venv*
+*.code-workspace
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
