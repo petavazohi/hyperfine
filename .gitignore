@@ -1,4 +1,6 @@
 calcs/
+calcas/
+archive/
 .venv*
 venv*
 *.code-workspace
