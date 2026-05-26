@@ -1,0 +1,84 @@
+{
+  "_comment": "Single-state workflow for I+ 6p 5P3. Run this separately from the 6s workflow if you want both states at the same time.",
+  "name": "I_6p5P3",
+  "nucleus": {
+    "z": 53,
+    "a": 127,
+    "default_radius": "n",
+    "mass": 126.904468,
+    "spin": 2.5,
+    "dipole_moment": 2.8087,
+    "quadrupole_moment": -0.688
+  },
+  "mpi": {
+    "enabled": false,
+    "launcher": "mpirun",
+    "processes": 8,
+    "programs": ["rangular", "rmcdhf"],
+    "serial_fallback": true
+  },
+  "stages": [
+    {
+      "name": "M0_DF",
+      "correlation": "reference",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,i)5p(3,i)6p(1,i)"],
+      "active_set": "5s,6p,4d",
+      "j_range": "6,6",
+      "excitations": 0,
+      "estimate_steps": [{"method": 2, "orbitals": "*"}],
+      "asf_serials": "1-5",
+      "level_weights": 5,
+      "vary_orbitals": "*",
+      "spectroscopic_orbitals": "*",
+      "max_cycles": 200,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    },
+    {
+      "name": "M1_VV_n7",
+      "correlation": "valence-valence",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,i)5p(3,*)6p(1,*)"],
+      "active_set": "7s,7p,6d,5f",
+      "j_range": "6,6",
+      "excitations": 2,
+      "vary_orbitals": "5f-,5f,6d-,6d,7s,7p-,7p",
+      "spectroscopic_orbitals": "",
+      "max_cycles": 200,
+      "retry_cycles": 80,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    },
+    {
+      "name": "M2_VV_n8",
+      "correlation": "valence-valence active-set extension",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,i)5p(3,*)6p(1,*)"],
+      "active_set": "8s,8p,7d,6f,5g",
+      "j_range": "6,6",
+      "excitations": 2,
+      "vary_orbitals": "8s,8p-,8p,7d-,7d,6f-,6f,5g-,5g",
+      "spectroscopic_orbitals": "",
+      "max_cycles": 200,
+      "retry_cycles": 80,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    },
+    {
+      "name": "M3_CV_4d",
+      "correlation": "core-valence with one 4d hole",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,1)5p(3,*)6p(1,*)"],
+      "active_set": "8s,8p,7d,6f,5g",
+      "j_range": "6,6",
+      "excitations": 2,
+      "vary_orbitals": "7s,7p-,7p,6d-,6d,5f-,5f,8s,8p-,8p,7d-,7d,6f-,6f,5g-,5g",
+      "spectroscopic_orbitals": "",
+      "max_cycles": 200,
+      "retry_cycles": 80,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    }
+  ]
+}

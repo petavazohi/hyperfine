@@ -1,0 +1,54 @@
+{
+  "_comment": "Single-state workflow for I+ 6s 5So2. Run this separately from the 6p workflow if you want both states at the same time.",
+  "name": "I_6s5So2",
+  "nucleus": {
+    "z": 53,
+    "a": 127,
+    "default_radius": "n",
+    "mass": 126.904468,
+    "spin": 2.5,
+    "dipole_moment": 2.8087,
+    "quadrupole_moment": -0.688
+  },
+  "mpi": {
+    "enabled": true,
+    "launcher": "mpirun",
+    "processes": 8,
+    "programs": ["rangular", "rmcdhf"],
+    "serial_fallback": true
+  },
+  "stages": [
+    {
+      "name": "M0_DF",
+      "correlation": "reference",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,i)5p(3,i)6s(1,i)"],
+      "active_set": "6s,5p,4d",
+      "j_range": "4,4",
+      "excitations": 0,
+      "estimate_steps": [{"method": 2, "orbitals": "*"}],
+      "asf_serials": "1-4",
+      "level_weights": 5,
+      "vary_orbitals": "*",
+      "spectroscopic_orbitals": "*",
+      "max_cycles": 200,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    },
+    {
+      "name": "M1_VV_n7",
+      "correlation": "valence-valence",
+      "ordering": "*",
+      "core": 4,
+      "configurations": ["4d(10,i)5s(2,i)5p(3,*)6s(1,*)"],
+      "active_set": "7s,7p,6d,5f",
+      "j_range": "4,4",
+      "excitations": 2,
+      "vary_orbitals": "5f-,5f,6d-,6d,7s,7p-,7p",
+      "spectroscopic_orbitals": "",
+      "max_cycles": 200,
+      "retry_cycles": 80,
+      "postprocess": {"jj2lsj": true, "rlevels": true, "rhfs": true}
+    }
+  ]
+}
